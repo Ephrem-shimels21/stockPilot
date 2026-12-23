@@ -82,13 +82,6 @@ npm run dev
 ```
 Open http://localhost:5173. The API documentation is at http://localhost:8010/docs.
 
-## Demo script
-1. **Plan tomorrow's orders.** CityWholesale and FreshFarm are approved automatically. **Approve** PrimeMeats ($109.50).
-2. Wait a minute, or click **Sync now**. Three order emails arrive in Gmail, and three delivery events appear in Google Calendar.
-3. In Gmail, reply to the PrimeMeats order: *"Sorry, no chicken tomorrow."* After the next sync, the problem card shows the sales at risk, and price requests go to FreshFarm and CityWholesale.
-4. Reply to the price requests, for example *"Yes we can deliver"* (StockPilot asks for the price), then *"7.20 a kilo"*, and *"Sorry, none left"* from the other. StockPilot recommends the cheapest offer.
-5. **Approve** the replacement. It is emailed, the PrimeMeats calendar event now says the chicken is not coming, and the order shows the expected total.
-6. On the PrimeMeats order, click **Check the invoice**, then **Use an example invoice** (or paste or photograph your own), then **Check invoice**. Send the claim if you want.
 
 ## Tests
 ```powershell
@@ -117,17 +110,3 @@ frontend/src/
   components/          order, problem, invoice, agent and forecast views
 ```
 
-## Trade-offs and next steps
-These were deliberate choices for a one-day build, each with a clear path to production:
-
-| Now | Why | Next |
-|---|---|---|
-| Runs locally, single user, no login | Simple to run and review | Accounts per restaurant, roles, cloud hosting (Cloud Run, Cloud Scheduler) |
-| SQLite | No database server needed | PostgreSQL |
-| Simulated sales history | No real restaurant data available | Point-of-sale integration (for example, the Square sandbox) |
-| Stock is not reduced by deliveries and sales | Kept scope on the agent | Stock counts after delivery and from the point-of-sale |
-| Gmail checked every minute | Works without a public URL | Gmail push notifications |
-| Google app in "Testing" mode | No Google review needed for a demo | A verified OAuth app |
-| The revenue-at-risk figure assumes the shortage hits every dish evenly | Simple and explainable | Prioritise the most profitable dishes |
-
-Never commit `backend/.env`, `backend/credentials.json` or `backend/token.json`. They are listed in `.gitignore`.
